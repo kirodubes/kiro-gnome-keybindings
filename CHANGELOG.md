@@ -5,6 +5,8 @@ All notable changes to **kiro-gnome-keybindings** are documented here. Dates are
 ## 2026.12.06
 
 ### What Changed
+- **alt + n / alt + p: next / previous wallpaper**, as on ohmychadwm, next to super + alt + n/p (Erik). alt + f and
+  alt + t stay free: they open the File and Tools menus in apps.
 - **ctrl + alt + t opens alacritty** (GNOME has no terminal key), and GNOME's default terminal is alacritty.
 - **super + q and super + shift + q close the window** (as on the Kiro tiling window managers); alt + F4 stays.
 - Initial package: the Kiro keys for GNOME. 45 custom shortcuts from the ohmychadwm master set: terminal, file
