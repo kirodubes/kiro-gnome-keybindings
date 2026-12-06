@@ -1,0 +1,23 @@
+# Changelog
+
+All notable changes to **kiro-gnome-keybindings** are documented here. Dates are `YYYY.MM.DD`, newest first.
+
+## 2026.12.06
+
+### What Changed
+- Initial package: the Kiro keys for GNOME. 45 custom shortcuts from the ohmychadwm master set: terminal, file
+  manager, browsers, editors, tweak tools, OBS, btop, pavucontrol, wallpaper keys, lock, logout menu, key sheet. None
+  collides with GNOME's own keys (checked against GNOME 51); super + F1 stays GNOME's help.
+
+### Technical Details
+- GNOME custom shortcuts: `custom-keybindings` (paths) in `org.gnome.settings-daemon.plugins.media-keys` plus
+  relocatable `custom-keybindings/<id>/` folders (`name`, `command`, `binding`). Shipped as system dconf defaults in
+  `/etc/dconf/db/local.d/`; a user's own change wins. IDs `custom-kiro-NN`.
+- Lock runs `loginctl lock-session`. On a test machine with SDDM, GNOME 51 did not lock with its own super + l
+  either: GNOME's screen shield needs GDM.
+- Checked on a Belgian-layout test machine (GNOME 51, Wayland): super + ctrl + a at the AZERTY position,
+  super + Return, super + shift + f, ctrl + alt + u, ctrl + alt + v, super + k and super + alt + n work.
+
+### Files Modified
+- `etc/dconf/db/local.d/50-kiro-gnome-keybindings`, `etc/skel/.config/gnome/keybindings.txt`,
+  `usr/share/kiro-gnome-keybindings/keybindings.txt`, `generate-keys.py`, README.md, CLAUDE.md, scaffold
