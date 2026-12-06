@@ -7,11 +7,12 @@ is the master), added where GNOME leaves them free.
 
 | Path | What |
 |---|---|
-| `/etc/dconf/db/local.d/50-kiro-gnome-keybindings` | 45 GNOME custom shortcuts as system defaults |
+| `/etc/dconf/db/local.d/50-kiro-gnome-keybindings` | 46 GNOME custom shortcuts as system defaults, plus super + q / super + shift + q to close a window and
+  alacritty as the default terminal |
 | `/etc/skel/.config/gnome/keybindings.txt` | the key sheet for new users |
 | `/usr/share/kiro-gnome-keybindings/keybindings.txt` | the same sheet, for users who already exist |
 
-Highlights: `super + Return` terminal, `super + shift + f` file manager, `ctrl + alt + v/f/b/c/o` browsers,
+Highlights: `super + Return` / `ctrl + alt + t` terminal (alacritty), `super + q` close window, `super + shift + f` file manager, `ctrl + alt + v/f/b/c/o` browsers,
 `ctrl + alt + e` ArchLinux Tweak Tool, `super + alt + n` next wallpaper, `super + ctrl + l` lock, `super + x` logout
 menu, `super + ctrl + s` / `super + k` the key sheet. The full list is in
 [keybindings.txt](usr/share/kiro-gnome-keybindings/keybindings.txt).

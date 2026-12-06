@@ -5,11 +5,15 @@ All notable changes to **kiro-gnome-keybindings** are documented here. Dates are
 ## 2026.12.06
 
 ### What Changed
+- **ctrl + alt + t opens alacritty** (GNOME has no terminal key), and GNOME's default terminal is alacritty.
+- **super + q and super + shift + q close the window** (as on the Kiro tiling window managers); alt + F4 stays.
 - Initial package: the Kiro keys for GNOME. 45 custom shortcuts from the ohmychadwm master set: terminal, file
   manager, browsers, editors, tweak tools, OBS, btop, pavucontrol, wallpaper keys, lock, logout menu, key sheet. None
   collides with GNOME's own keys (checked against GNOME 51); super + F1 stays GNOME's help.
 
 ### Technical Details
+- `org/gnome/desktop/applications/terminal`: exec `alacritty`, exec-arg `-e`. Close: `org/gnome/desktop/wm/keybindings
+  close` = alt + F4, super + q, super + shift + q. Tested on a Belgian-layout box.
 - GNOME custom shortcuts: `custom-keybindings` (paths) in `org.gnome.settings-daemon.plugins.media-keys` plus
   relocatable `custom-keybindings/<id>/` folders (`name`, `command`, `binding`). Shipped as system dconf defaults in
   `/etc/dconf/db/local.d/`; a user's own change wins. IDs `custom-kiro-NN`.

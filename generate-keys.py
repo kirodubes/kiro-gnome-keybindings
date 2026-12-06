@@ -10,6 +10,7 @@ KEYS = [
     (1, "Terminal", "alacritty", "<Super>Return"),
     (1, "Terminal", "alacritty", "<Super>t"),
     (1, "Terminal", "alacritty", "<Primary><Alt>Return"),
+    (1, "Terminal", "alacritty", "<Primary><Alt>t"),
     (1, "File manager", "thunar", "<Super><Shift>Return"),
     (1, "File manager", "thunar", "<Super><Shift>f"),
     (1, "File manager", "thunar", "<Super>F8"),
@@ -69,6 +70,10 @@ def keyfile():
              "# Keyboard is stored in the user's own dconf and wins over these.",
              "[org/gnome/settings-daemon/plugins/media-keys]",
              "custom-keybindings=[" + ", ".join(f"'{BASE}{i}/'" for i in ids) + "]", ""]
+    lines += ["# default terminal (apps that open a terminal)", "[org/gnome/desktop/applications/terminal]",
+              "exec='alacritty'", "exec-arg='-e'", ""]
+    lines += ["# close window: the desktop's own alt + F4 plus the Kiro super + q / super + shift + q",
+              "[org/gnome/desktop/wm/keybindings]", "close=['<Alt>F4', '<Super>q', '<Super><Shift>q']", ""]
     for i, (_, label, cmd, bind) in zip(ids, KEYS):
         lines += [f"[{BASE[1:]}{i}]", f"name='Kiro: {label}'", f"command='{cmd}'", f"binding='{bind}'", ""]
     return "\n".join(lines)
@@ -86,6 +91,11 @@ def sheet():
             if s == sec:
                 out.append(f"  {human(bind):<26}{label}")
         out.append("")
+        if sec == 1:
+            out += ["── 2. Window Management " + "─" * 54,
+                    "  super + q                 close window",
+                    "  super + shift + q         close window",
+                    "  alt + F4                  close window", ""]
     out += ["── 9. GNOME's own keys (unchanged) " + "─" * 43,
             "  super                     Activities overview",
             "  super + a                 app grid",
