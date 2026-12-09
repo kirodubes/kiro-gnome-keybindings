@@ -8,6 +8,16 @@ All notable changes to **kiro-gnome-keybindings** are documented here. Dates are
 - **alt + f / alt + t: favourite / trash wallpaper**, as on ohmychadwm (Erik). Before, alt + f and alt + t were
   left unbound for app File/Tools menus. That was Claude's own call, never Erik's, and ohmychadwm and XFCE bind both.
   Tested on the kiro-gnome VM: alt + f adds to Favorites, alt + t trashes and moves on.
+- **The rest of ohmychadwm's keys where the desktop leaves them free** (Erik): super + KP_Enter terminal, super +
+  shift + KP_Enter file manager, F12 terminal, ctrl + alt + q / w / comma (second keys for Alacritty Tweak Tool,
+  Fastfetch Tweak Tool, Mintstick), ctrl + alt + k logout menu, super + ctrl + Print flameshot, alt + Left / Right
+  previous / next wallpaper, alt + Up / Down pause / resume Variety, super + ctrl + space Variety selector, ctrl +
+  Print xfce4-screenshooter, ctrl + shift + Print gnome-screenshot. Left out because the desktop uses them: super + v
+  (GNOME's notification list) and super + shift + Escape (GNOME's own).
+  Not taken over: the pywal (alt + shift) keys and kiro-powermenu (Erik). Checked against the desktop's own schemas
+  (the running GNOME VM).
+  Tested on the kiro-gnome VM: F12, super + KP_Enter, ctrl + alt + q / w / comma / k, alt + Right / Up / Down, super +
+  ctrl + space, ctrl + shift + Print, super + ctrl + Print all start their app or reach Variety.
 
 ### Technical Details
 - Two rows added to `generate-keys.py` after alt + n / alt + p; dconf file and both keybindings.txt regenerated.
