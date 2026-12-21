@@ -148,4 +148,8 @@ with open("etc/dconf/db/local.d/50-kiro-gnome-keybindings", "w", encoding="utf-8
 for path in ("usr/share/kiro-gnome-keybindings/keybindings.txt", "etc/skel/.config/gnome/keybindings.txt"):
     with open(path, "w", encoding="utf-8") as f:
         f.write(sheet())
+# id, section header, sheet line, for kiro-new-keys.py (adds new keys to users whose list or sheet predates them)
+with open("usr/share/kiro-gnome-keybindings/keys.list", "w", encoding="utf-8") as f:
+    f.writelines(f"custom-kiro-{n:02d}\t── {s}.\t  {human(bind):<26}{label}\n"
+                 for n, (s, label, _, bind) in enumerate(KEYS, 1))
 print(len(KEYS), "keys")

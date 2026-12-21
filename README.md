@@ -11,6 +11,7 @@ is the master), added where GNOME leaves them free.
   alacritty as the default terminal |
 | `/etc/skel/.config/gnome/keybindings.txt` | the key sheet for new users |
 | `/usr/share/kiro-gnome-keybindings/keybindings.txt` | the same sheet, for users who already exist |
+| `/etc/xdg/autostart/kiro-gnome-new-keys.desktop` + `/usr/share/kiro-gnome-keybindings/kiro-new-keys.py` | at login, adds keys that are new in an update to a user's own key list and key sheet |
 
 Highlights: `super + Return` / `ctrl + alt + t` terminal (alacritty), `super + q` close window, `super + shift + f` file manager, `ctrl + alt + v/f/b/c/o` browsers,
 `ctrl + alt + e` ArchLinux Tweak Tool, `alt + n` / `super + alt + n` next wallpaper, `super + ctrl + l` lock, `super + x` logout
@@ -28,6 +29,11 @@ super + l, super + s, super + 1..9, super + F1, ...) stay as they are; none of t
 The lock key runs `loginctl lock-session`, which GNOME's screen shield answers. GNOME's lock screen needs GDM: with
 another display manager neither GNOME's own super + l nor this key locks.
 
+Once a user changes one shortcut in Settings > Keyboard, GNOME keeps its own copy of the whole list, and keys added in
+a later update would not show up for that user. A small script that runs at login adds those new keys to the
+user's list and to their `~/.config/gnome/keybindings.txt`. It remembers which keys it already added, so a Kiro
+key you removed stays removed.
+
 ## Install
 
 ```bash
@@ -38,7 +44,8 @@ ArchLinux Tweak Tool installs it with the GNOME desktop.
 
 ## Changing the keys
 
-Edit the list in `generate-keys.py` and run `python3 generate-keys.py` from the repo root: it writes the dconf file
+Edit the list in `generate-keys.py` and run `python3 generate-keys.py` from the repo root: it writes `keys.list` (for
+the login script), the dconf file
 and both `keybindings.txt` copies, and stops on a duplicate key.
 
 <!-- KIRO-FUNDING-FOOTER:START — managed by Kiro-HQ/cascade-readme-footer.sh -->

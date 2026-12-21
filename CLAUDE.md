@@ -8,6 +8,12 @@ The Kiro keys for GNOME (GNOME 51 is Wayland-only; XDG_CURRENT_DESKTOP=GNOME). U
   `/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/<id>/` (`name`, `command`, `binding`).
   System dconf defaults in `/etc/dconf/db/local.d/50-kiro-gnome-keybindings`.
 
+- **New keys after an update** (`kiro-new-keys.py`, autostart, every login; the same code in the Cinnamon, Budgie,
+  GNOME and MATE packages, only the constants at the top differ): the desktop writes the whole custom-keybindings list to the
+  user's dconf on the first change, which hides later keys; the script adds keys new since the last login to that list
+  and puts missing lines into `~/.config/gnome/keybindings.txt` (the overview app reads that copy first).
+  State in `~/.local/state/kiro-gnome-keybindings/seen`. Its data, `keys.list`, comes from `generate-keys.py`.
+
 ## Do not change
 - **Edit `generate-keys.py`, never the generated files**; then `ruff check generate-keys.py`.
 - **Only keys GNOME leaves free.** GNOME's own: super (overview), super + a/l/s/v/m/h/n/o/p, super + 1..9 and
