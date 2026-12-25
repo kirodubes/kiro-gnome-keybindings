@@ -2,6 +2,19 @@
 
 All notable changes to **kiro-gnome-keybindings** are documented here. Dates are `YYYY.MM.DD`, newest first.
 
+## 2026.12.25
+
+### What Changed
+- **The file manager, task manager and screenshot keys open GNOME's own programs.** They started Thunar, XFCE's task manager and two
+  screenshot tools that a GNOME system doesn't have, so the keys did nothing. Now: Files, System Monitor and Flameshot.
+
+### Technical Details
+- `generate-keys.py`: `nautilus --new-window` (4 keys), `gnome-system-monitor`, `flameshot gui` (Ctrl+Print, Ctrl+Shift+Print). Found in a test
+  install of a GNOME edition.
+
+### Files Modified
+- `generate-keys.py`, `etc/dconf/db/local.d/50-kiro-gnome-keybindings`, `keybindings.txt`, `keys.list`
+
 ## 2026.12.21
 
 ### What Changed

@@ -40,8 +40,8 @@ custom-kiro-39	── 1.	  F12                       Terminal
 custom-kiro-40	── 1.	  ctrl + alt + q            Alacritty Tweak Tool
 custom-kiro-41	── 1.	  ctrl + alt + w            Fastfetch Tweak Tool
 custom-kiro-42	── 1.	  ctrl + alt + comma        Mintstick (ISO writer)
-custom-kiro-43	── 1.	  ctrl + Print              Screenshot (xfce4-screenshooter)
-custom-kiro-44	── 1.	  ctrl + shift + Print      Screenshot (gnome-screenshot)
+custom-kiro-43	── 1.	  ctrl + Print              Screenshot (flameshot)
+custom-kiro-44	── 1.	  ctrl + shift + Print      Screenshot (flameshot)
 custom-kiro-45	── 1.	  super + ctrl + Print      Screenshot (flameshot)
 custom-kiro-46	── 6.	  ctrl + alt + u            Pavucontrol
 custom-kiro-47	── 6.	  super + ctrl + a          Pavucontrol

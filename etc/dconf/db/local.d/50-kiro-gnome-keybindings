@@ -35,17 +35,17 @@ binding='<Primary><Alt>t'
 
 [org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom-kiro-05]
 name='Kiro: File manager'
-command='thunar'
+command='nautilus --new-window'
 binding='<Super><Shift>Return'
 
 [org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom-kiro-06]
 name='Kiro: File manager'
-command='thunar'
+command='nautilus --new-window'
 binding='<Super><Shift>f'
 
 [org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom-kiro-07]
 name='Kiro: File manager'
-command='thunar'
+command='nautilus --new-window'
 binding='<Super>F8'
 
 [org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom-kiro-08]
@@ -150,7 +150,7 @@ binding='<Primary><Alt>End'
 
 [org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom-kiro-28]
 name='Kiro: Task manager'
-command='xfce4-taskmanager'
+command='gnome-system-monitor'
 binding='<Primary><Shift>Escape'
 
 [org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom-kiro-29]
@@ -200,7 +200,7 @@ binding='<Super>KP_Enter'
 
 [org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom-kiro-38]
 name='Kiro: File manager'
-command='thunar'
+command='nautilus --new-window'
 binding='<Super><Shift>KP_Enter'
 
 [org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom-kiro-39]
@@ -224,13 +224,13 @@ command='mintstick -m iso'
 binding='<Primary><Alt>comma'
 
 [org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom-kiro-43]
-name='Kiro: Screenshot (xfce4-screenshooter)'
-command='xfce4-screenshooter'
+name='Kiro: Screenshot (flameshot)'
+command='flameshot gui'
 binding='<Primary>Print'
 
 [org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom-kiro-44]
-name='Kiro: Screenshot (gnome-screenshot)'
-command='gnome-screenshot -i'
+name='Kiro: Screenshot (flameshot)'
+command='flameshot gui'
 binding='<Primary><Shift>Print'
 
 [org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom-kiro-45]
